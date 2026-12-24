@@ -34,7 +34,7 @@ O `.env` está no `.gitignore` e não deve ser enviado ao GitHub.
 No `docker-compose.yml`, troque o caminho em `volumes` por uma pasta do seu computador. É nela que os dados ficam salvos. Depois:
 
 ```bash
-docker compose up -d
+docker compose up -d postgres
 ```
 
 ### 4. Configure a conexão
@@ -74,6 +74,18 @@ npm run dev
 ```
 
 Elas ficam disponíveis em `http://localhost:5173`.
+
+## Rodar tudo no Docker
+
+Depois dos passos 1 a 5, dá para trocar os passos 6 e 7 por um comando só, na raiz do projeto:
+
+```bash
+docker compose up -d --build
+```
+
+As telas ficam em `http://localhost:5173` e a API em `http://localhost:5049`. Como as portas são as mesmas, não use junto com o `dotnet run` e o `npm run dev`.
+
+Para ver uma mudança no código, rode o comando de novo.
 
 ## Endpoints
 
