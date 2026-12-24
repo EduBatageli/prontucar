@@ -7,6 +7,9 @@
 bin/
 obj/
 
+# Node
+node_modules/
+
 # IDEs
 .vs/
 .idea/
@@ -14,3 +17,6 @@ obj/
 
 # macOS
 .DS_Store
+
+# Arquivos compactados
+*.zip
