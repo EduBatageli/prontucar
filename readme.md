@@ -1,73 +1,125 @@
 # Prontucar
 
 Sistema para controle de carro: quilometragem, gastos, manutenções e revisões.
-Feito com .NET 10, ASP.NET Core (controllers) e PostgreSQL (ainda não configurado).
 
-## Árvore de caminhos
+O projeto está no começo. Por enquanto, ele tem o cadastro de usuário.
 
-```
-prontucar/
-├── prontucar.slnx                        # Solução: agrupa os projetos
-├── README.md
-└── src/
-    ├── prontucar.api/                    # Entrada HTTP
-    │   ├── ControleDeQuilometragem/
-    │   │   ├── QuilometragemController.cs        # Endpoints
-    │   │   └── RegistroQuilometragemRequest.cs   # Formato do JSON recebido
-    │   ├── Properties/                   # Configurações de execução local
-    │   ├── appsettings.json              # Configurações da aplicação
-    │   ├── Program.cs                    # Ponto de partida da API
-    │   └── prontucar.api.csproj          # Dependências do projeto
-    ├── prontucar.services/               # Casos de uso e regras que consultam dados
-    ├── prontucar.repository/             # Acesso ao banco
-    └── prontucar.domain/                 # Entidades e regras essenciais
-        └── ControleDeQuilometragem/
-            └── RegistroQuilometragem.cs
-```
-
-As pastas `bin/` e `obj/` são geradas pelo build e não aparecem na árvore.
-
-## Organização por módulo
-
-Cada módulo tem uma pasta com o mesmo nome em cada camada onde tiver código.
-Exemplo: `ControleDeQuilometragem/`.
-
-## Referências entre projetos
-
-| Projeto      | Referencia           |
-|--------------|----------------------|
-| `api`        | services, repository |
-| `services`   | repository, domain   |
-| `repository` | domain               |
-| `domain`     | nenhum               |
+**Tecnologias:** .NET 10, ASP.NET Core, Entity Framework Core, PostgreSQL 18 e BCrypt.
 
 ## Como rodar
 
-Na pasta `prontucar`:
+Você precisa do [.NET 10 SDK](https://dotnet.microsoft.com/download) e do [Docker](https://www.docker.com/).
+
+### 1. Baixe o projeto
 
 ```bash
-dotnet build
-dotnet run --project src/prontucar.api --urls http://localhost:5050
+git clone https://github.com/EduBatageli/prontucar.git
+cd prontucar
 ```
 
-## Endpoint disponível
+### 2. Defina a senha do banco
 
-`POST http://localhost:5050/api/quilometragens`
+Crie um arquivo `.env` na raiz do projeto:
+
+```
+POSTGRES_PASSWORD=sua_senha
+```
+
+O `.env` está no `.gitignore` e não deve ser enviado ao GitHub.
+
+### 3. Suba o banco
+
+No `docker-compose.yml`, troque o caminho em `volumes` por uma pasta do seu computador. É nela que os dados ficam salvos. Depois:
+
+```bash
+docker compose up -d
+```
+
+### 4. Configure a conexão
+
+A API não lê o `.env`. Ela busca a conexão no `user-secrets`, que fica fora da pasta do projeto. Use a mesma senha do passo 2:
+
+```bash
+dotnet user-secrets set "ConnectionStrings:Default" "Host=localhost;Port=5432;Database=prontucar;Username=prontucar;Password=sua_senha" --project src/prontucar.api
+```
+
+### 5. Crie as tabelas
+
+```bash
+dotnet tool restore
+dotnet ef database update -p src/prontucar.infrastructure -s src/prontucar.api
+```
+
+### 6. Rode a API
+
+```bash
+dotnet run --project src/prontucar.api
+```
+
+Ela fica disponível em `http://localhost:5049`.
+
+## Endpoints
+
+### `POST /api/cadastro`
+
+Cadastra um usuário.
+
+```bash
+curl -X POST http://localhost:5049/api/cadastro \
+  -H "Content-Type: application/json" \
+  -d '{"nome":"Maria","email":"maria@exemplo.com","senha":"Senha@123"}'
+```
+
+**200: usuário salvo**
 
 ```json
 {
-  "carroId": 1,
-  "data": "2026-12-22",
-  "quilometragem": 45000,
-  "observacao": "Primeiro registro"
+  "id": "744ce3ac-988b-4a0a-a25f-79ebe329cd63",
+  "nome": "Maria",
+  "email": "maria@exemplo.com",
+  "dataDeCadastro": "2026-12-24T19:55:38.457645Z"
 }
 ```
 
-- `200`: registro válido (ainda não é salvo)
-- `400`: dados inválidos, como quilometragem negativa
+A data vem em UTC.
 
-## Ainda falta
+**400: dados inválidos**
 
-- Service do controle de quilometragem
-- Banco de dados PostgreSQL
-- Testes em `tests/prontucar.tests`
+```json
+{ "erro": "A senha deve ter no mínimo 8 caracteres" }
+```
+
+A senha precisa ter no mínimo 8 caracteres, com letra maiúscula, letra minúscula, número e caractere especial. Só o hash dela é salvo no banco.
+
+## Estrutura
+
+```
+src/
+├── prontucar.api/              # Rotas, formato dos dados de entrada e saída
+├── prontucar.service/          # Regras, como a validação da senha
+├── prontucar.infrastructure/   # Banco de dados, migrations e hash de senha
+└── prontucar.domain/           # Entidades, como o Usuario
+```
+
+O caminho de um cadastro:
+
+```
+CadastroDeUsuario (api) → UsuarioService (service) → ProntuCarDbContext (infrastructure) → PostgreSQL
+```
+
+## Mudanças no banco
+
+Ao alterar uma entidade, crie uma migration e aplique no banco:
+
+```bash
+dotnet ef migrations add NomeDaMudanca -p src/prontucar.infrastructure -s src/prontucar.api
+dotnet ef database update -p src/prontucar.infrastructure -s src/prontucar.api
+```
+
+## Próximos passos
+
+- [ ] Impedir emails repetidos
+- [ ] Validar o formato do email
+- [ ] Login
+- [ ] Controle de quilometragem
+- [ ] Testes
