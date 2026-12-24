@@ -17,7 +17,7 @@ export function Entrar() {
     <LayoutAcesso
       titulo="Entrar"
       apoio="Seu carro está esperando na garagem."
-      frase="Bom te ver de novo"
+      frase="Bom te ver por&nbsp;aqui"
       corDaFrase="#F6FAF8"
       cena={<CenaEntrar />}
     >
