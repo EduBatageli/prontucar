@@ -4,11 +4,13 @@ Sistema para controle de carro: quilometragem, gastos, manutenções e revisões
 
 O projeto está no começo. Por enquanto, ele tem o cadastro de usuário.
 
-**Tecnologias:** .NET 10, ASP.NET Core, Entity Framework Core, PostgreSQL 18 e BCrypt.
+**Backend:** .NET 10, ASP.NET Core, Entity Framework Core, PostgreSQL 18 e BCrypt.
+
+**Frontend:** React e Vite.
 
 ## Como rodar
 
-Você precisa do [.NET 10 SDK](https://dotnet.microsoft.com/download) e do [Docker](https://www.docker.com/).
+Você precisa do [.NET 10 SDK](https://dotnet.microsoft.com/download), do [Docker](https://www.docker.com/) e do [Node.js](https://nodejs.org/).
 
 ### 1. Baixe o projeto
 
@@ -40,10 +42,13 @@ docker compose up -d
 A API não lê o `.env`. Ela busca a conexão no `user-secrets`, que fica fora da pasta do projeto. Use a mesma senha do passo 2:
 
 ```bash
+cd backend
 dotnet user-secrets set "ConnectionStrings:Default" "Host=localhost;Port=5432;Database=prontucar;Username=prontucar;Password=sua_senha" --project src/prontucar.api
 ```
 
 ### 5. Crie as tabelas
+
+Ainda na pasta `backend`:
 
 ```bash
 dotnet tool restore
@@ -57,6 +62,18 @@ dotnet run --project src/prontucar.api
 ```
 
 Ela fica disponível em `http://localhost:5049`.
+
+### 7. Rode as telas
+
+Em outro terminal, a partir da raiz do projeto:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Elas ficam disponíveis em `http://localhost:5173`.
 
 ## Endpoints
 
@@ -94,11 +111,13 @@ A senha precisa ter no mínimo 8 caracteres, com letra maiúscula, letra minúsc
 ## Estrutura
 
 ```
-src/
-├── prontucar.api/              # Rotas, formato dos dados de entrada e saída
-├── prontucar.service/          # Regras, como a validação da senha
-├── prontucar.infrastructure/   # Banco de dados, migrations e hash de senha
-└── prontucar.domain/           # Entidades, como o Usuario
+frontend/                           # Telas de login e cadastro
+backend/
+└── src/
+    ├── prontucar.api/              # Rotas, formato dos dados de entrada e saída
+    ├── prontucar.service/          # Regras, como a validação da senha
+    ├── prontucar.infrastructure/   # Banco de dados, migrations e hash de senha
+    └── prontucar.domain/           # Entidades, como o Usuario
 ```
 
 O caminho de um cadastro:
@@ -109,7 +128,7 @@ CadastroDeUsuario (api) → UsuarioService (service) → ProntuCarDbContext (inf
 
 ## Mudanças no banco
 
-Ao alterar uma entidade, crie uma migration e aplique no banco:
+Ao alterar uma entidade, crie uma migration e aplique no banco, dentro de `backend/`:
 
 ```bash
 dotnet ef migrations add NomeDaMudanca -p src/prontucar.infrastructure -s src/prontucar.api
@@ -118,8 +137,9 @@ dotnet ef database update -p src/prontucar.infrastructure -s src/prontucar.api
 
 ## Próximos passos
 
-- [ ] Impedir emails repetidos
+- [x] Impedir emails repetidos
 - [ ] Validar o formato do email
-- [ ] Login
+- [x] Telas de cadastro e login
+- [ ] Login na API
 - [ ] Controle de quilometragem
 - [ ] Testes
