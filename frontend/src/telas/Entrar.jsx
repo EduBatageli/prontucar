@@ -1,4 +1,4 @@
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import { entrar } from '../api.js';
 import { Campo } from '../componentes/Campo.jsx';
 import { CenaEntrar } from '../componentes/Cenas.jsx';
@@ -7,10 +7,11 @@ import { LayoutAcesso } from '../componentes/LayoutAcesso.jsx';
 import { useFormulario } from '../useFormulario.js';
 
 export function Entrar() {
+  const { state } = useLocation(); // o que a tela anterior mandou, se mandou algo
   const formulario = useFormulario(async (dados) => {
     await entrar(dados);
     return 'Login feito!';
-  });
+  }, state?.aviso);
 
   return (
     <LayoutAcesso

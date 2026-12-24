@@ -1,4 +1,4 @@
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { criarConta } from '../api.js';
 import { Campo } from '../componentes/Campo.jsx';
 import { CenaCriarConta } from '../componentes/Cenas.jsx';
@@ -7,9 +7,10 @@ import { LayoutAcesso } from '../componentes/LayoutAcesso.jsx';
 import { useFormulario } from '../useFormulario.js';
 
 export function CriarConta() {
+  const navegar = useNavigate();
   const formulario = useFormulario(async (dados) => {
     await criarConta(dados);
-    return 'Conta criada! Agora é só entrar.';
+    navegar('/entrar', { state: { aviso: 'Conta criada! Agora é só entrar.' } });
   });
 
   return (
