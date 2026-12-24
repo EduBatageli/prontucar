@@ -1,0 +1,13 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: prontucar-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: prontucar
+      POSTGRES_USER: prontucar
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - "/Users/edubatageli/docker databases/prontucar/prontucar_data:/var/lib/postgresql"

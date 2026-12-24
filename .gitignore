@@ -1,0 +1,16 @@
+# Segredos
+.env
+.env.*
+!.env.example
+
+# Gerados pelo build do .NET
+bin/
+obj/
+
+# IDEs
+.vs/
+.idea/
+*.user
+
+# macOS
+.DS_Store

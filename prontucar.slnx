@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/prontucar.api/prontucar.api.csproj" />
+    <Project Path="src/prontucar.domain/prontucar.domain.csproj" />
+    <Project Path="src/prontucar.infrastructure/prontucar.infrastructure.csproj" />
+    <Project Path="src/prontucar.service/prontucar.service.csproj" />
+  </Folder>
+</Solution>
