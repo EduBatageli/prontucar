@@ -35,12 +35,16 @@ Formato: `tipo/descricao-curta`, em minúsculas, sem acento e com hífens.
 
 ## Estrutura
 
-- `src/prontucar.api`: controllers, requests, responses e `Program.cs`
-- `src/prontucar.service`: regras (`UsuarioService`)
-- `src/prontucar.infrastructure`: `ProntuCarDbContext`, migrations e `PasswordHasher`
-- `src/prontucar.domain`: entidades
+- `backend/src/prontucar.api`: controllers, requests, responses e `Program.cs`
+- `backend/src/prontucar.service`: regras (`UsuarioService`)
+- `backend/src/prontucar.infrastructure`: `ProntuCarDbContext`, migrations e `PasswordHasher`
+- `backend/src/prontucar.domain`: entidades
 
-Referências: `api → service → infrastructure → domain`. A `api` também referencia `infrastructure` e `domain`.
+- `frontend`: telas em React (JavaScript) com Vite. As chamadas à API ficam em `src/api.js`
+
+O `docker-compose.yml` e o `.env` ficam na raiz.
+
+Referências do backend: `api → service → infrastructure → domain`. A `api` também referencia `infrastructure` e `domain`.
 
 ## Convenções do código
 
@@ -52,13 +56,21 @@ Referências: `api → service → infrastructure → domain`. A `api` também r
 ## Comandos
 
 ```bash
-docker compose up -d                      # banco
+docker compose up -d                      # banco (na raiz)
+
+cd backend
 dotnet build prontucar.slnx               # compilar
 dotnet run --project src/prontucar.api    # API em http://localhost:5049
 
-# migrations
+# migrations (em backend/)
 dotnet ef migrations add NomeDaMudanca -p src/prontucar.infrastructure -s src/prontucar.api
 dotnet ef database update -p src/prontucar.infrastructure -s src/prontucar.api
+```
+
+```bash
+cd frontend
+npm install
+npm run dev                               # telas em http://localhost:5173
 ```
 
 Ao testar no banco local, apague só os registros criados pelo teste.
