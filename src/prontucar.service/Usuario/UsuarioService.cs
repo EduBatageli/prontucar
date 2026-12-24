@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using prontucar.domain.Usuario;
 using prontucar.infrastructure.Database;
 using prontucar.infrastructure.Security;
@@ -64,9 +65,14 @@ public class UsuarioService(PasswordHasher hasher, ProntuCarDbContext db)
             throw new ArgumentException("O email não pode ser vazio");
         }
 
-        return email;
+        return email.Trim().ToLowerInvariant();
     }
     
+    public async Task<bool> EmailJaCadastradoAsync(string email)
+    {
+        return await db.Usuarios.AnyAsync(u => u.Email == email);
+    }
+
     public async Task SalvarAsync(Usuario usuario)
     {
         db.Usuarios.Add(usuario);
