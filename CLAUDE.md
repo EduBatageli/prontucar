@@ -56,7 +56,8 @@ Referências do backend: `api → service → infrastructure → domain`. A `api
 ## Comandos
 
 ```bash
-docker compose up -d                      # banco (na raiz)
+docker compose up -d postgres             # só o banco (na raiz)
+docker compose up -d --build              # banco, API e telas (na raiz)
 
 cd backend
 dotnet build prontucar.slnx               # compilar
@@ -72,5 +73,7 @@ cd frontend
 npm install
 npm run dev                               # telas em http://localhost:5173
 ```
+
+Os containers usam as mesmas portas do `dotnet run` e do `npm run dev`: não rode os dois jeitos ao mesmo tempo.
 
 Ao testar no banco local, apague só os registros criados pelo teste.

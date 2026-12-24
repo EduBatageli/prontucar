@@ -11,3 +11,22 @@ services:
       - "5432:5432"
     volumes:
       - "/Users/edubatageli/docker databases/prontucar/prontucar_data:/var/lib/postgresql"
+
+  backend:
+    build: ./backend
+    container_name: prontucar-backend
+    depends_on:
+      - postgres
+    environment:
+      # "postgres" é o nome do serviço acima: é assim que um container acha o outro
+      ConnectionStrings__Default: "Host=postgres;Port=5432;Database=prontucar;Username=prontucar;Password='${POSTGRES_PASSWORD}'"
+    ports:
+      - "127.0.0.1:5049:8080"
+
+  frontend:
+    build: ./frontend
+    container_name: prontucar-frontend
+    depends_on:
+      - backend
+    ports:
+      - "127.0.0.1:5173:80"

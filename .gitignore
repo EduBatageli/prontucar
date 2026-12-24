@@ -9,6 +9,7 @@ obj/
 
 # Node
 node_modules/
+dist/
 
 # IDEs
 .vs/
