@@ -13,7 +13,7 @@ O login busca o usuário pelo email, então não pode haver dois iguais.
 - [x] Criar a migration `EmailUnico` e aplicar. Se já houver emails repetidos na tabela, ela falha: apagar os repetidos antes.
 - [x] No cadastro, verificar se o email já existe (`AnyAsync`) e devolver **409**.
 
-Comandos da migration:
+Comandos da migration (dentro de `backend/`):
 
 ```bash
 dotnet ef migrations add EmailUnico -p src/prontucar.infrastructure -s src/prontucar.api
