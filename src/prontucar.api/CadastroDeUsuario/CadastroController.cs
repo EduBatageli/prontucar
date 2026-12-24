@@ -17,8 +17,17 @@ public class CadastroDeUsuario(UsuarioService usuarioService) : ControllerBase
             var emailValidado = usuarioService.ValidarEmail(request.email);
             var senhaCriptografada = usuarioService.ValidarSenha(request.senha);
 
+            if (await usuarioService.EmailJaCadastradoAsync(emailValidado))
+            {
+                return Conflict(new { erro = "Este email já está cadastrado" });
+            }
+
             var registro = new Usuario(nomeValidado, emailValidado, senhaCriptografada);
-            await usuarioService.SalvarAsync(registro);
+
+            if (!await usuarioService.SalvarAsync(registro))
+            {
+                return Conflict(new { erro = "Este email já está cadastrado" });
+            }
 
             var resposta = new CadastroResponse
             {
