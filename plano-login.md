@@ -9,8 +9,8 @@ Branch: `feature/login`
 O login busca o usuário pelo email, então não pode haver dois iguais.
 
 - [x] No `ValidarEmail`, devolver o email sem espaços nas pontas e em minúsculas (`Trim`, `ToLowerInvariant`).
-- [ ] No `ProntuCarDbContext`, sobrescrever o `OnModelCreating` e criar um índice único (`HasIndex` + `IsUnique`).
-- [ ] Criar a migration `EmailUnico` e aplicar. Se já houver emails repetidos na tabela, ela falha: apagar os repetidos antes.
+- [x] No `ProntuCarDbContext`, sobrescrever o `OnModelCreating` e criar um índice único (`HasIndex` + `IsUnique`).
+- [x] Criar a migration `EmailUnico` e aplicar. Se já houver emails repetidos na tabela, ela falha: apagar os repetidos antes.
 - [x] No cadastro, verificar se o email já existe (`AnyAsync`) e devolver **409**.
 
 Comandos da migration:
@@ -22,7 +22,7 @@ dotnet ef database update -p src/prontucar.infrastructure -s src/prontucar.api
 
 **Pronto quando:**
 
-- [ ] `edu@exemplo.com` e `EDU@exemplo.com` não puderem ser cadastrados juntos.
+- [x] `edu@exemplo.com` e `EDU@exemplo.com` não puderem ser cadastrados juntos.
 
 ## Parte 2: conferir email e senha
 

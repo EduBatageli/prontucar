@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Npgsql;
 using prontucar.domain.Usuario;
 using prontucar.infrastructure.Database;
 using prontucar.infrastructure.Security;
@@ -73,10 +74,20 @@ public class UsuarioService(PasswordHasher hasher, ProntuCarDbContext db)
         return await db.Usuarios.AnyAsync(u => u.Email == email);
     }
 
-    public async Task SalvarAsync(Usuario usuario)
+    // Devolve false se o banco recusar por email repetido
+    public async Task<bool> SalvarAsync(Usuario usuario)
     {
         db.Usuarios.Add(usuario);
-        await db.SaveChangesAsync();
+
+        try
+        {
+            await db.SaveChangesAsync();
+            return true;
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is PostgresException { SqlState: PostgresErrorCodes.UniqueViolation })
+        {
+            return false;
+        }
     }
 
     //public string VerificarHashDaSenhaLogin(string senha, string hash){}
