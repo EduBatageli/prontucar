@@ -4,15 +4,13 @@ import { Campo } from '../componentes/Campo.jsx';
 import { CenaEntrar } from '../componentes/Cenas.jsx';
 import { Formulario } from '../componentes/Formulario.jsx';
 import { LayoutAcesso } from '../componentes/LayoutAcesso.jsx';
-import { salvarToken } from '../sessao.js';
 import { useFormulario } from '../useFormulario.js';
 
 export function Entrar() {
   const navegar = useNavigate();
   const { state } = useLocation(); // o que a tela anterior mandou, se mandou algo
   const formulario = useFormulario(async (dados) => {
-    const { token } = await entrar(dados);
-    salvarToken(token);
+    await entrar(dados); // a API grava o cookie do login
     navegar('/meu-carro');
   }, state?.aviso);
 

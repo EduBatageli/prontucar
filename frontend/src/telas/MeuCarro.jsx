@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react';
-import { Navigate, useNavigate } from 'react-router';
-import { buscarMeuCarro } from '../api.js';
+import { useNavigate } from 'react-router';
+import { buscarMeuCarro, sair } from '../api.js';
 import { CartaoDeCuidado } from '../componentes/CartaoDeCuidado.jsx';
 import { CenaMeuCarro } from '../componentes/CenaMeuCarro.jsx';
 import { GastosDoMes } from '../componentes/GastosDoMes.jsx';
 import { TrocaDeCarro } from '../componentes/TrocaDeCarro.jsx';
 import { dataAproximada } from '../formatos.js';
-import { apagarToken, lerToken } from '../sessao.js';
 import './MeuCarro.css';
 
 export function MeuCarro() {
@@ -15,18 +14,16 @@ export function MeuCarro() {
   const [idEscolhido, setIdEscolhido] = useState(null);
   const [erro, setErro] = useState(null);
 
-  // Busca os carros quando a tela abre
+  // Busca os carros quando a tela abre. A tela não enxerga o cookie, então é a
+  // API que diz se a pessoa está logada: 401 significa que precisa entrar.
   useEffect(() => {
-    if (!lerToken()) return;
-
     let saiuDaTela = false;
     buscarMeuCarro()
       .then((resposta) => { if (!saiuDaTela) setCarros(resposta.carros); })
       .catch((falha) => {
         if (saiuDaTela) return;
         if (falha.status === 401) {
-          apagarToken();
-          navegar('/entrar', { replace: true, state: { aviso: 'Sua sessão terminou. Entre de novo.' } });
+          navegar('/entrar', { replace: true });
           return;
         }
         setErro(falha.message);
@@ -34,12 +31,14 @@ export function MeuCarro() {
     return () => { saiuDaTela = true; };
   }, [navegar]);
 
-  function sair() {
-    apagarToken();
-    navegar('/entrar', { replace: true });
+  async function aoSair() {
+    try {
+      await sair();
+      navegar('/entrar', { replace: true });
+    } catch (falha) {
+      setErro(falha.message);
+    }
   }
-
-  if (!lerToken()) return <Navigate to="/entrar" replace />;
 
   const carro = carros?.find(({ id }) => id === idEscolhido) ?? carros?.[0];
 
@@ -48,7 +47,7 @@ export function MeuCarro() {
       <title>Meu carro | Prontucar</title>
       <header className="topo">
         <div className="logo-topo">prontucar<span className="ponto">.</span></div>
-        <button type="button" className="sair" onClick={sair}>Sair</button>
+        <button type="button" className="sair" onClick={aoSair}>Sair</button>
       </header>
 
       <main className="conteudo">
