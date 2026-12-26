@@ -2,7 +2,7 @@
 
 Sistema para controle de carro: quilometragem, gastos, manutenções e revisões.
 
-O projeto está no começo. Por enquanto, ele tem o cadastro de usuário.
+O projeto está no começo. Por enquanto, ele tem o cadastro e o login de usuário.
 
 **Backend:** .NET 10, ASP.NET Core, Entity Framework Core, PostgreSQL 18 e BCrypt.
 
@@ -19,12 +19,19 @@ git clone https://github.com/EduBatageli/prontucar.git
 cd prontucar
 ```
 
-### 2. Defina a senha do banco
+### 2. Defina os segredos
+
+Gere a chave que assina os tokens de login:
+
+```bash
+openssl rand -base64 32
+```
 
 Crie um arquivo `.env` na raiz do projeto:
 
 ```
 POSTGRES_PASSWORD=sua_senha
+JWT_CHAVE=sua_chave
 ```
 
 O `.env` está no `.gitignore` e não deve ser enviado ao GitHub.
@@ -37,13 +44,14 @@ No `docker-compose.yml`, troque o caminho em `volumes` por uma pasta do seu comp
 docker compose up -d postgres
 ```
 
-### 4. Configure a conexão
+### 4. Configure os segredos da API
 
-A API não lê o `.env`. Ela busca a conexão no `user-secrets`, que fica fora da pasta do projeto. Use a mesma senha do passo 2:
+Fora do Docker, a API não lê o `.env`. Ela busca a conexão e a chave no `user-secrets`, que fica fora da pasta do projeto. Use os valores do passo 2:
 
 ```bash
 cd backend
 dotnet user-secrets set "ConnectionStrings:Default" "Host=localhost;Port=5432;Database=prontucar;Username=prontucar;Password=sua_senha" --project src/prontucar.api
+dotnet user-secrets set "Jwt:Chave" "sua_chave" --project src/prontucar.api
 ```
 
 ### 5. Crie as tabelas
@@ -120,6 +128,33 @@ A data vem em UTC.
 
 A senha precisa ter no mínimo 8 caracteres, com letra maiúscula, letra minúscula, número e caractere especial. Só o hash dela é salvo no banco.
 
+### `POST /api/login`
+
+Confere o email e a senha e devolve um token, válido por 1 hora.
+
+```bash
+curl -X POST http://localhost:5049/api/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"maria@exemplo.com","senha":"Senha@123"}'
+```
+
+- **200:** `{ "token": "eyJhbGciOi..." }`
+- **401:** email ou senha inválidos
+- **429:** muitas tentativas de login do mesmo IP
+
+### `GET /api/meu-carro`
+
+Devolve os carros do usuário logado, com os próximos cuidados e os gastos do mês. **Por enquanto, os dados são de exemplo e iguais para todos.**
+
+Precisa do token. O usuário é identificado por ele, sem id no endereço:
+
+```bash
+curl http://localhost:5049/api/meu-carro -H "Authorization: Bearer SEU_TOKEN"
+```
+
+- **200:** `{ "carros": [{ "nome": "Honda Fit 2015", "kmAtual": 84320, ... }] }`
+- **401:** sem token, ou com token inválido ou vencido
+
 ## Estrutura
 
 ```
@@ -152,6 +187,7 @@ dotnet ef database update -p src/prontucar.infrastructure -s src/prontucar.api
 - [x] Impedir emails repetidos
 - [ ] Validar o formato do email
 - [x] Telas de cadastro e login
-- [ ] Login na API
+- [x] Login na API
+- [ ] Usar o token nas telas
 - [ ] Controle de quilometragem
 - [ ] Testes

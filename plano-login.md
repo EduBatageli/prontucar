@@ -1,8 +1,8 @@
 # Plano: login
 
-São 3 partes. Peça a validação ao fim de cada uma, porque a próxima depende da anterior.
+São 4 partes. Peça a validação ao fim de cada uma, porque a próxima depende da anterior.
 
-Branch: `feature/login`
+Branches: `feature/login` (partes 1 e 2) e `feature/token-jwt` (parte 3)
 
 ## Parte 1: email único
 
@@ -50,13 +50,27 @@ dotnet ef database update -p src/prontucar.infrastructure -s src/prontucar.api
 
 É o `jsonwebtoken` do Node: prova que a pessoa já fez login.
 
-- [ ] Instalar `Microsoft.AspNetCore.Authentication.JwtBearer` na `api`.
-- [ ] Guardar uma chave aleatória de 32 bytes ou mais no `user-secrets`, nunca no `appsettings.json`.
-- [ ] Criar um `TokenService` na `api` que gere um token com o `Id` do usuário e validade de 1 hora. Registrar no `Program.cs`.
-- [ ] Fazer o login devolver o token.
-- [ ] Configurar `AddAuthentication().AddJwtBearer(...)` e pôr `app.UseAuthentication()` antes de `app.UseAuthorization()`.
-- [ ] Criar `GET /api/usuarios/eu` com `[Authorize]`, que devolve o usuário logado.
+- [x] Instalar `Microsoft.AspNetCore.Authentication.JwtBearer` na `api`.
+- [x] Guardar uma chave aleatória de 32 bytes ou mais no `user-secrets`, nunca no `appsettings.json`.
+- [x] Criar um `TokenService` na `api` que gere um token com o `Id` do usuário e validade de 1 hora. Registrar no `Program.cs`.
+- [x] Fazer o login devolver o token.
+- [x] Configurar `AddAuthentication().AddJwtBearer(...)` e pôr `app.UseAuthentication()` antes de `app.UseAuthorization()`.
+- [x] Criar `GET /api/meu-carro` com `[Authorize]`, que identifica o usuário pelo token e devolve carros de exemplo.
 
 **Pronto quando:**
 
-- [ ] `GET /api/usuarios/eu` der 401 sem token e 200 com ele.
+- [x] `GET /api/meu-carro` der 401 sem token e 200 com ele.
+
+A chave também está no `.env` e no `docker-compose.yml`, porque a API no container não lê o `user-secrets`.
+
+## Parte 4: token nas telas
+
+- [ ] Guardar o token depois do login e abrir a tela Meu carro, no lugar da `/em-breve`.
+- [ ] No `api.js`, enviar o token no cabeçalho `Authorization: Bearer ...`.
+- [ ] Mandar para o login quem não tem token ou está com ele vencido (401).
+- [ ] Criar o botão "Sair", que apaga o token.
+
+**Pronto quando:**
+
+- [ ] A tela Meu carro não abrir sem login.
+- [ ] Depois de "Sair", for preciso entrar de novo.
