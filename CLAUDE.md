@@ -7,7 +7,7 @@ API em .NET 10 para controle de carro. É um projeto de estudo: o autor vem do N
 - Responda em português, com linguagem simples. Compare com Node/Express quando ajudar.
 - Explique o porquê das mudanças.
 - Prefira a solução simples. Só crie interfaces e abstrações quando houver um motivo concreto.
-- Quando houver um plano em andamento (ex.: `plano-login.md`), quem escreve o código é o autor. Oriente e valide; só implemente se ele pedir.
+- Quando houver um plano em andamento (ex.: `plano-carros.md`), quem escreve o código é o autor. Oriente e valide; só implemente se ele pedir.
 
 ## Branches
 

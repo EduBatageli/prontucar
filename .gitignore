@@ -21,3 +21,6 @@ dist/
 
 # Arquivos compactados
 *.zip
+
+# Planos de estudo: ficam só no computador
+plano-*.md
