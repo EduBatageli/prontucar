@@ -25,7 +25,7 @@ namespace prontucar.infrastructure.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("prontucar.domain.Usuario.Usuario", b =>
+            modelBuilder.Entity("prontucar.domain.cadastro.Usuario", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()

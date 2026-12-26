@@ -1,10 +1,10 @@
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
-using prontucar.domain.Usuario;
+using prontucar.domain.cadastro;
 using prontucar.infrastructure.Database;
 using prontucar.infrastructure.Security;
 
-namespace prontucar.service.UsuarioService;
+namespace prontucar.service.usuario;
 
 public class UsuarioService(PasswordHasher hasher, ProntuCarDbContext db)
 {
@@ -90,5 +90,17 @@ public class UsuarioService(PasswordHasher hasher, ProntuCarDbContext db)
         }
     }
 
-    //public string VerificarHashDaSenhaLogin(string senha, string hash){}
+    public async Task<Guid?> LoginAsync(string email, string senha)
+    {
+        var emailValidado = ValidarEmail(email);
+        var usuario = await db.Usuarios.FirstOrDefaultAsync(u => u.Email == emailValidado);
+        if ( usuario != null) {
+            if (hasher.Verificar(senha, usuario.Senha) == false) return null;
+
+            return usuario.Id;
+        }
+
+        return null;
+        
+    }
 }

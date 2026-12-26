@@ -1,6 +1,6 @@
 using System.Linq;
 
-namespace prontucar.domain.Usuario;
+namespace prontucar.domain.cadastro;
 
 public class Usuario
 {

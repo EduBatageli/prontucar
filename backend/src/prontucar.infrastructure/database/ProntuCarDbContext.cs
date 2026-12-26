@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using prontucar.domain.Usuario;
+using prontucar.domain.cadastro;
 
 namespace prontucar.infrastructure.Database;
 

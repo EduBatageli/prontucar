@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using prontucar.infrastructure.Database;
 using prontucar.infrastructure.Security;
-using prontucar.service.UsuarioService;
+using prontucar.service.usuario;
 
 var builder = WebApplication.CreateBuilder(args);
 

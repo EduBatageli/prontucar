@@ -1,8 +1,8 @@
-using prontucar.domain.Usuario;
+using prontucar.domain.cadastro;
 using Microsoft.AspNetCore.Mvc;
-using prontucar.service.UsuarioService;
+using prontucar.service.usuario;
 
-namespace prontucar.api.controller.CadastroDeUsuario;
+namespace prontucar.api.cadastro;
 
 [ApiController]
 [Route("api/cadastro")]
