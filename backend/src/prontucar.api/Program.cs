@@ -1,6 +1,9 @@
 using System.Threading.RateLimiting;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using prontucar.api.autenticacao;
 using prontucar.infrastructure.Database;
 using prontucar.infrastructure.Security;
 using prontucar.service.usuario;
@@ -16,6 +19,31 @@ builder.Services.AddDbContext<ProntuCarDbContext>(options =>
 
 builder.Services.AddScoped<PasswordHasher>();
 builder.Services.AddScoped<UsuarioService>();
+
+// A mesma chave assina o token no login e confere a assinatura nas outras rotas
+var chaveEmTexto = builder.Configuration["Jwt:Chave"];
+if (string.IsNullOrEmpty(chaveEmTexto))
+{
+    throw new InvalidOperationException("Falta configurar a Jwt:Chave. Veja o passo 4 do readme.md");
+}
+var chaveDoToken = new SymmetricSecurityKey(Convert.FromBase64String(chaveEmTexto));
+
+builder.Services.AddSingleton(chaveDoToken);
+builder.Services.AddScoped<TokenService>();
+
+builder.Services
+    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.MapInboundClaims = false; // mantém o nome "sub", em vez de trocar por um nome longo do .NET
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            IssuerSigningKey = chaveDoToken,
+            ValidateIssuer = false,   // só esta API cria e
+            ValidateAudience = false, // usa os tokens
+            ClockSkew = TimeSpan.Zero // sem isso, o token valeria 5 minutos a mais
+        };
+    });
 
 builder.Services.AddCors(options =>
     options.AddDefaultPolicy(policy => policy
@@ -52,7 +80,8 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseCors();
 app.UseRateLimiter(); // depois do CORS, senão a tela não consegue ler o erro 429
-app.UseAuthorization();
+app.UseAuthentication(); // quem é você? (lê o token)
+app.UseAuthorization();  // você pode entrar? (confere o [Authorize])
 app.MapControllers();
 
 app.Run();

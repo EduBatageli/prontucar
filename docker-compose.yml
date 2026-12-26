@@ -20,6 +20,7 @@ services:
     environment:
       # "postgres" é o nome do serviço acima: é assim que um container acha o outro
       ConnectionStrings__Default: "Host=postgres;Port=5432;Database=prontucar;Username=prontucar;Password='${POSTGRES_PASSWORD}'"
+      Jwt__Chave: ${JWT_CHAVE}
     ports:
       - "127.0.0.1:5049:8080"
 

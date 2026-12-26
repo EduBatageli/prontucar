@@ -1,11 +1,14 @@
 :root {
   --noite: #0F1E2E;
+  --noite-2: #24394E;
   --texto-suave: #3F5560;
   --branco-menta: #F6FAF8;
   --fundo: #EAF3EE;
   --dourado: #E3B95F;
   --dourado-claro: #F5DFA9;
+  --creme: #FFF6DC;
   --menta: #D5EBE0;
+  --menta-2: #CBE7DA;
   --borda: #86A297;
   --erro: #A23B28;
   --verde: #2F7F6B;
@@ -191,23 +194,6 @@ button { cursor: pointer; }
 
 .link {
   padding: 10px 8px;
-}
-
-.novidades {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.novidades li {
-  display: flex;
-  flex-direction: column;
-  padding: 14px 20px;
-  border-radius: 26px;
-  background: var(--menta);
 }
 
 .campo[aria-invalid="true"] { border-color: var(--erro); }

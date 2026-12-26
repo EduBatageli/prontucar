@@ -1,24 +1,12 @@
+import { Hatch } from './Carros.jsx';
+
 // Ilustrações das telas de acesso. O carro é o mesmo em todas.
 
 function Carro() {
   return (
     <g className="carro">
       <g transform="translate(108 492.9) scale(1.3)">
-        <path d="M13 72C8 72 6 67 7 58 8 46 14 42 26 38 38 19 54 8 84 8h26c26 0 40 14 55 30 23 3 41 8 45 20 2 9 0 14-6 14z" fill="#E3B95F" />
-        <path d="M8 58h203c1 9-1 14-7 14H13C8 72 6 67 8 58z" fill="#C89A3D" />
-        <path d="M40 38c9-13 19-20 42-20h5v20z" fill="#17324A" />
-        <path d="M95 18h15c17 0 29 9 39 20H95z" fill="#17324A" />
-        <path d="M104 18h9l-14 20h-4v-7z" fill="#48708A" />
-        <path d="M91 42v26" stroke="#A97F2C" strokeWidth="1.500" />
-        <rect x="98" y="46" width="14" height="4" rx="2" fill="#A97F2C" />
-        <ellipse cx="200" cy="51" rx="8" ry="5" fill="#FFF6DC" />
-        <ellipse cx="12" cy="50" rx="4.500" ry="6" fill="#D9604A" />
-        <circle cx="52" cy="70" r="17" fill="#0A1520" />
-        <circle cx="52" cy="70" r="8.500" fill="#DDE9E3" />
-        <circle cx="52" cy="70" r="3" fill="#0A1520" />
-        <circle cx="168" cy="70" r="17" fill="#0A1520" />
-        <circle cx="168" cy="70" r="8.500" fill="#DDE9E3" />
-        <circle cx="168" cy="70" r="3" fill="#0A1520" />
+        <Hatch />
       </g>
     </g>
   );
