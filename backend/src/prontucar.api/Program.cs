@@ -35,6 +35,15 @@ builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
+        // Por padrão, o token é lido do cabeçalho Authorization. Aqui ele vem do cookie.
+        options.Events = new JwtBearerEvents
+        {
+            OnMessageReceived = contexto =>
+            {
+                contexto.Token = contexto.Request.Cookies[CookieDoToken.Nome];
+                return Task.CompletedTask;
+            }
+        };
         options.MapInboundClaims = false; // mantém o nome "sub", em vez de trocar por um nome longo do .NET
         options.TokenValidationParameters = new TokenValidationParameters
         {
@@ -49,7 +58,8 @@ builder.Services.AddCors(options =>
     options.AddDefaultPolicy(policy => policy
         .WithOrigins("http://localhost:5173", "http://127.0.0.1:5173")
         .AllowAnyHeader()
-        .AllowAnyMethod()));
+        .AllowAnyMethod()
+        .AllowCredentials())); // deixa a tela enviar e receber o cookie
 
 // Contra força bruta: cada IP pode tentar o login 5 vezes a cada 10 minutos.
 // Atrás de um proxy (nginx), veja docs/debitos-tecnicos/ip-atras-do-nginx.md

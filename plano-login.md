@@ -74,3 +74,5 @@ A chave também está no `.env` e no `docker-compose.yml`, porque a API no conta
 
 - [x] A tela Meu carro não abrir sem login.
 - [x] Depois de "Sair", for preciso entrar de novo.
+
+**Mudou depois:** o token saiu do navegador (`localStorage` e cabeçalho `Authorization`) e passou para um cookie `HttpOnly`, que o JavaScript não consegue ler. Quem apaga o cookie é o `POST /api/logout`.

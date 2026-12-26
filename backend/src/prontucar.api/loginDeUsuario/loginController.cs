@@ -23,7 +23,9 @@ public class LoginDeUsuario(UsuarioService usuarioService, TokenService tokenSer
                 return Unauthorized(new { erro = "Email ou senha inválidos" });
             }
 
-            return Ok(new { token = tokenService.Gerar(login.Value) });
+            // O token vai só no cookie, nunca no corpo da resposta
+            CookieDoToken.Gravar(HttpContext, tokenService.Gerar(login.Value));
+            return NoContent();
         }
         catch (ArgumentException ex)
         {

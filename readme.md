@@ -130,15 +130,18 @@ A senha precisa ter no mínimo 8 caracteres, com letra maiúscula, letra minúsc
 
 ### `POST /api/login`
 
-Confere o email e a senha e devolve um token, válido por 1 hora.
+Confere o email e a senha e grava um token, válido por 1 hora, no cookie `prontucar_token`. O cookie é `HttpOnly`: o JavaScript da página não consegue ler.
+
+No `curl`, `-c` salva o cookie em um arquivo:
 
 ```bash
 curl -X POST http://localhost:5049/api/login \
+  -c cookies.txt \
   -H "Content-Type: application/json" \
   -d '{"email":"maria@exemplo.com","senha":"Senha@123"}'
 ```
 
-- **200:** `{ "token": "eyJhbGciOi..." }`
+- **204:** login feito, sem corpo na resposta
 - **401:** email ou senha inválidos
 - **429:** muitas tentativas de login do mesmo IP
 
@@ -146,14 +149,18 @@ curl -X POST http://localhost:5049/api/login \
 
 Devolve os carros do usuário logado, com os próximos cuidados e os gastos do mês. **Por enquanto, os dados são de exemplo e iguais para todos.**
 
-Precisa do token. O usuário é identificado por ele, sem id no endereço:
+O usuário é identificado pelo cookie, sem id no endereço. No `curl`, `-b` envia o cookie salvo:
 
 ```bash
-curl http://localhost:5049/api/meu-carro -H "Authorization: Bearer SEU_TOKEN"
+curl http://localhost:5049/api/meu-carro -b cookies.txt
 ```
 
 - **200:** `{ "carros": [{ "nome": "Honda Fit 2015", "kmAtual": 84320, ... }] }`
-- **401:** sem token, ou com token inválido ou vencido
+- **401:** sem login, ou com o token inválido ou vencido
+
+### `POST /api/logout`
+
+Apaga o cookie do login. Responde 204.
 
 ## Estrutura
 

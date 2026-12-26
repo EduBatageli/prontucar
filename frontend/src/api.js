@@ -1,12 +1,12 @@
-import { lerToken } from './sessao.js';
-
-const API = 'http://localhost:5049';
+// Usa o mesmo endereço da tela (localhost ou 127.0.0.1), senão o navegador não envia o cookie
+const API = `http://${window.location.hostname}:5049`;
 
 // Chama a API. Se ela recusar, lança um erro com a mensagem dela e o status (ex.: 401).
 async function chamar(rota, opcoes) {
   let resposta;
   try {
-    resposta = await fetch(API + rota, opcoes);
+    // "include" faz o navegador guardar e enviar o cookie do login
+    resposta = await fetch(API + rota, { ...opcoes, credentials: 'include' });
   } catch {
     throw new Error('Não foi possível falar com o servidor. Tente de novo em instantes.');
   }
@@ -26,11 +26,7 @@ const enviar = (rota, dados) => chamar(rota, {
   body: JSON.stringify(dados),
 });
 
-// Para rotas que exigem login: envia o token no cabeçalho
-const buscar = (rota) => chamar(rota, {
-  headers: { Authorization: `Bearer ${lerToken()}` },
-});
-
 export const criarConta = (dados) => enviar('/api/cadastro', dados);
 export const entrar = (dados) => enviar('/api/login', dados);
-export const buscarMeuCarro = () => buscar('/api/meu-carro');
+export const buscarMeuCarro = () => chamar('/api/meu-carro');
+export const sair = () => chamar('/api/logout', { method: 'POST' });
