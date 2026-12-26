@@ -1,4 +1,4 @@
-namespace prontucar.api.controller.CadastroDeUsuario;
+namespace prontucar.api.cadastro;
 public class CadastroDeUsuariosRequest
 {
     public required string nome { get; init; }

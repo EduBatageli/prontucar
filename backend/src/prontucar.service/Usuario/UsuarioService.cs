@@ -1,10 +1,10 @@
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
-using prontucar.domain.Usuario;
+using prontucar.domain.cadastro;
 using prontucar.infrastructure.Database;
 using prontucar.infrastructure.Security;
 
-namespace prontucar.service.UsuarioService;
+namespace prontucar.service.usuario;
 
 public class UsuarioService(PasswordHasher hasher, ProntuCarDbContext db)
 {
