@@ -26,13 +26,14 @@ dotnet ef database update -p src/prontucar.infrastructure -s src/prontucar.api
 
 ## Parte 2: conferir email e senha
 
-- [ ] Criar a pasta `Login` na `api`, com `LoginRequest` (email e senha) e `LoginController` (`POST /api/login`).
-- [ ] No `UsuarioService`, criar `Task<Usuario?> LoginAsync(string email, string senha)`:
+- [x] Criar a pasta `Login` na `api`, com `LoginRequest` (email e senha) e `LoginController` (`POST /api/login`).
+- [x] No `UsuarioService`, criar `Task<Guid?> LoginAsync(string email, string senha)`:
   1. ajustar o email como no cadastro;
   2. buscar o usuário (`FirstOrDefaultAsync`);
   3. se não achar, devolver `null`;
-  4. conferir a senha com `hasher.Verificar`; se estiver errada, devolver `null`.
-- [ ] No controller, `null` vira **401** e sucesso vira **200**, sem o hash na resposta.
+  4. conferir a senha com `hasher.Verificar`; se estiver errada, devolver `null`;
+  5. se estiver certa, devolver o `Id` do usuário.
+- [x] No controller, `null` vira **401** e sucesso vira **200**, sem o hash na resposta.
 
 **Cuidados:**
 
@@ -42,8 +43,8 @@ dotnet ef database update -p src/prontucar.infrastructure -s src/prontucar.api
 
 **Pronto quando:**
 
-- [ ] Login certo der 200.
-- [ ] Senha errada e email inexistente derem o mesmo 401.
+- [x] Login certo der 200.
+- [x] Senha errada e email inexistente derem o mesmo 401.
 
 ## Parte 3: token JWT
 

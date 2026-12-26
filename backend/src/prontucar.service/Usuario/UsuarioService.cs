@@ -90,5 +90,17 @@ public class UsuarioService(PasswordHasher hasher, ProntuCarDbContext db)
         }
     }
 
-    //public string VerificarHashDaSenhaLogin(string senha, string hash){}
+    public async Task<Guid?> LoginAsync(string email, string senha)
+    {
+        var emailValidado = ValidarEmail(email);
+        var usuario = await db.Usuarios.FirstOrDefaultAsync(u => u.Email == emailValidado);
+        if ( usuario != null) {
+            if (hasher.Verificar(senha, usuario.Senha) == false) return null;
+
+            return usuario.Id;
+        }
+
+        return null;
+        
+    }
 }
