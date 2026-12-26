@@ -2,7 +2,7 @@
 
 São 4 partes. Peça a validação ao fim de cada uma, porque a próxima depende da anterior.
 
-Branches: `feature/login` (partes 1 e 2) e `feature/token-jwt` (parte 3)
+Branches: `feature/login` (partes 1 e 2) e `feature/token-jwt` (partes 3 e 4)
 
 ## Parte 1: email único
 
@@ -65,12 +65,12 @@ A chave também está no `.env` e no `docker-compose.yml`, porque a API no conta
 
 ## Parte 4: token nas telas
 
-- [ ] Guardar o token depois do login e abrir a tela Meu carro, no lugar da `/em-breve`.
-- [ ] No `api.js`, enviar o token no cabeçalho `Authorization: Bearer ...`.
-- [ ] Mandar para o login quem não tem token ou está com ele vencido (401).
-- [ ] Criar o botão "Sair", que apaga o token.
+- [x] Guardar o token depois do login e abrir a tela Meu carro, no lugar da `/em-breve`.
+- [x] No `api.js`, enviar o token no cabeçalho `Authorization: Bearer ...`.
+- [x] Mandar para o login quem não tem token ou está com ele vencido (401).
+- [x] Criar o botão "Sair", que apaga o token.
 
 **Pronto quando:**
 
-- [ ] A tela Meu carro não abrir sem login.
-- [ ] Depois de "Sair", for preciso entrar de novo.
+- [x] A tela Meu carro não abrir sem login.
+- [x] Depois de "Sair", for preciso entrar de novo.

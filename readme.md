@@ -158,7 +158,7 @@ curl http://localhost:5049/api/meu-carro -H "Authorization: Bearer SEU_TOKEN"
 ## Estrutura
 
 ```
-frontend/                           # Telas de login e cadastro
+frontend/                           # Telas de cadastro, login e Meu carro
 backend/
 └── src/
     ├── prontucar.api/              # Rotas, formato dos dados de entrada e saída
@@ -188,6 +188,7 @@ dotnet ef database update -p src/prontucar.infrastructure -s src/prontucar.api
 - [ ] Validar o formato do email
 - [x] Telas de cadastro e login
 - [x] Login na API
-- [ ] Usar o token nas telas
+- [x] Usar o token nas telas
+- [ ] Cadastro de carros (hoje a tela Meu carro mostra dados de exemplo)
 - [ ] Controle de quilometragem
 - [ ] Testes
