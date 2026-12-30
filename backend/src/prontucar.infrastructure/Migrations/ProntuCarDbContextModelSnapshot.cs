@@ -50,6 +50,52 @@ namespace prontucar.infrastructure.Migrations
 
                     b.ToTable("Usuarios");
                 });
+
+            modelBuilder.Entity("prontucar.domain.carro.Carro", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Ano")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("DataDeCadastro")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("FinalPlaca")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("KmAtual")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Marca")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Modelo")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("UsuarioId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UsuarioId");
+
+                    b.ToTable("Carros");
+                });
+
+            modelBuilder.Entity("prontucar.domain.carro.Carro", b =>
+                {
+                    b.HasOne("prontucar.domain.cadastro.Usuario", null)
+                        .WithMany()
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
 #pragma warning restore 612, 618
         }
     }
