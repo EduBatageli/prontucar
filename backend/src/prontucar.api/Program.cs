@@ -6,6 +6,7 @@ using Microsoft.IdentityModel.Tokens;
 using prontucar.api.autenticacao;
 using prontucar.infrastructure.Database;
 using prontucar.infrastructure.Security;
+using prontucar.service.carro;
 using prontucar.service.usuario;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -19,6 +20,7 @@ builder.Services.AddDbContext<ProntuCarDbContext>(options =>
 
 builder.Services.AddScoped<PasswordHasher>();
 builder.Services.AddScoped<UsuarioService>();
+builder.Services.AddScoped<CarroService>();
 
 // A mesma chave assina o token no login e confere a assinatura nas outras rotas
 var chaveEmTexto = builder.Configuration["Jwt:Chave"];
