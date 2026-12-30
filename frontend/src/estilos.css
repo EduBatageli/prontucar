@@ -215,6 +215,8 @@ button { cursor: pointer; }
   .form > :nth-child(2) { animation-delay: .22s; }
   .form > :nth-child(3) { animation-delay: .28s; }
   .form > :nth-child(4) { animation-delay: .34s; }
+  .form > :nth-child(5) { animation-delay: .4s; }
+  .form > :nth-child(6) { animation-delay: .46s; }
   .form > .aviso, .erro { animation: subir .25s ease-out both; }
 
   .campo { transition: border-color .2s; }

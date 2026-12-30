@@ -28,5 +28,6 @@ const enviar = (rota, dados) => chamar(rota, {
 
 export const criarConta = (dados) => enviar('/api/cadastro', dados);
 export const entrar = (dados) => enviar('/api/login', dados);
+export const cadastrarCarro = (dados) => enviar('/api/carros', dados);
 export const buscarMeuCarro = () => chamar('/api/meu-carro');
 export const sair = () => chamar('/api/logout', { method: 'POST' });
