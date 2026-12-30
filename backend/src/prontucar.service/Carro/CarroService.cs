@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using prontucar.domain.carro;
 using prontucar.infrastructure.Database;
 
@@ -50,6 +51,15 @@ public class CarroService(ProntuCarDbContext db)
         await db.SaveChangesAsync();
 
         return carro;
+    }
+
+    public async Task<List<Carro>> ListarAsync(Guid usuarioId)
+    {
+        // O Where separa os dados de cada pessoa. Sem ele, todos veriam os carros de todos
+        return await db.Carros
+            .Where(c => c.UsuarioId == usuarioId)
+            .OrderBy(c => c.DataDeCadastro)
+            .ToListAsync();
     }
 
     // Placa antiga: 3143. Placa Mercosul: 3I43. Só o segundo caractere pode ser letra.
