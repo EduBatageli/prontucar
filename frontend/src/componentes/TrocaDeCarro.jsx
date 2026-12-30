@@ -61,7 +61,11 @@ export function TrocaDeCarro({ carros, atual, aoEscolher }) {
               <MiniCarro carroceria={carro.carroceria} largura={64} />
               <span className="opcao-texto">
                 <strong>{carro.nome}</strong>
-                <span>{carro.destaque.nome} em {numero(carro.destaque.faltamKm)} km</span>
+                <span>
+                  {carro.destaque
+                    ? `${carro.destaque.nome} em ${numero(carro.destaque.faltamKm)} km`
+                    : `${numero(carro.kmAtual)} km`}
+                </span>
               </span>
               {carro.id === atual.id && <Icone nome="certo" tamanho={22} traco={3} cor="#2F7F6B" />}
             </button>

@@ -61,22 +61,26 @@ export function MeuCarro() {
               <div className="destaque-texto">
                 <TrocaDeCarro carros={carros} atual={carro} aoEscolher={setIdEscolhido} />
                 <div>
-                  <h1>{carro.destaque.titulo}</h1>
-                  <p>
-                    <span className="so-web">No seu ritmo, isso dá lá</span>
-                    <span className="so-celular">Lá</span>
-                    {` por ${dataAproximada(carro.destaque.dataPrevista)}.`}
-                  </p>
+                  <h1>{carro.destaque?.titulo ?? carro.nome}</h1>
+                  {carro.destaque && (
+                    <p>
+                      <span className="so-web">No seu ritmo, isso dá lá</span>
+                      <span className="so-celular">Lá</span>
+                      {` por ${dataAproximada(carro.destaque.dataPrevista)}.`}
+                    </p>
+                  )}
                 </div>
               </div>
             </section>
             <div className="resumo">
-              <ul className="cuidados" aria-label="Próximos cuidados">
-                {carro.proximosCuidados.map((cuidado) => (
-                  <CartaoDeCuidado key={cuidado.nome} cuidado={cuidado} />
-                ))}
-              </ul>
-              <GastosDoMes gastos={carro.gastosDoMes} />
+              {carro.proximosCuidados.length > 0 && (
+                <ul className="cuidados" aria-label="Próximos cuidados">
+                  {carro.proximosCuidados.map((cuidado) => (
+                    <CartaoDeCuidado key={cuidado.nome} cuidado={cuidado} />
+                  ))}
+                </ul>
+              )}
+              {carro.gastosDoMes && <GastosDoMes gastos={carro.gastosDoMes} />}
             </div>
           </>
         )}

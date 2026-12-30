@@ -33,6 +33,7 @@ function Estrada({ y, largura, altura }) {
 }
 
 // São dois desenhos, um para cada formato de tela. O CSS mostra só um.
+// Sem cuidados cadastrados, "destaque" vem null, e a estrada fica sem a placa e o marco de km.
 export function CenaMeuCarro({ carro }) {
   const { destaque, carroceria } = carro;
 
@@ -45,12 +46,16 @@ export function CenaMeuCarro({ carro }) {
         <Arvore x={330} y={416} escala={0.9} />
         <Arvore x={560} y={416} escala={1.15} />
         <Arvore x={640} y={416} escala={0.8} />
-        <path d="M20 416V386a14 14 0 0 1 14-14h62a14 14 0 0 1 14 14V416z" fill="#F6FAF8" />
-        <text x="65" y="400" textAnchor="middle" fontFamily="Outfit, sans-serif" fontSize="17" fontWeight="600" fill="#0F1E2E">
-          {numero(destaque.kmDaUltimaVez)}
-        </text>
+        {destaque && (
+          <>
+            <path d="M20 416V386a14 14 0 0 1 14-14h62a14 14 0 0 1 14 14V416z" fill="#F6FAF8" />
+            <text x="65" y="400" textAnchor="middle" fontFamily="Outfit, sans-serif" fontSize="17" fontWeight="600" fill="#0F1E2E">
+              {numero(destaque.kmDaUltimaVez)}
+            </text>
+          </>
+        )}
         <Estrada y={412} largura={1168} altura={78} />
-        <Placa x={1038} y={284} destaque={destaque} />
+        {destaque && <Placa x={1038} y={284} destaque={destaque} />}
         <g className="carro">
           <g transform="translate(752 323.6) scale(1.2)"><Carro carroceria={carroceria} /></g>
         </g>
@@ -62,7 +67,7 @@ export function CenaMeuCarro({ carro }) {
         <path d="M0 420C86 358 160 396 234 406S347 368 390 396V494H0z" fill="#74B79E" />
         <Arvore x={34} y={434} escala={0.85} />
         <Estrada y={430} largura={390} altura={64} />
-        <Placa x={276} y={302} destaque={destaque} />
+        {destaque && <Placa x={276} y={302} destaque={destaque} />}
         <g className="carro">
           <g transform="translate(74 365.96) scale(0.92)"><Carro carroceria={carroceria} /></g>
         </g>
