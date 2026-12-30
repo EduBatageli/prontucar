@@ -9,11 +9,11 @@ public class CarroResponse
 {
     public required Guid Id { get; init; }
     public required string Nome { get; init; }
-    public required string Carroceria { get; init; } // escolhe o desenho: "hatch" ou "picape"
+    public string? Carroceria { get; init; } // escolhe o desenho: "hatch" ou "picape". Sem ela, a tela usa o hatch
     public required int KmAtual { get; init; }
-    public required DestaqueResponse Destaque { get; init; }
+    public DestaqueResponse? Destaque { get; init; } // null enquanto não houver cuidados no banco
     public required List<CuidadoResponse> ProximosCuidados { get; init; }
-    public required GastosDoMesResponse GastosDoMes { get; init; }
+    public GastosDoMesResponse? GastosDoMes { get; init; } // null enquanto não houver gastos no banco
 }
 
 // O cuidado mais urgente, mostrado no topo da tela
