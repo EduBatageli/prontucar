@@ -22,7 +22,7 @@ public class MeuCarroController(CarroService carroService) : ControllerBase
                 Id = carro.Id,
                 Nome = $"{carro.Marca} {carro.Modelo} {carro.Ano}",
                 KmAtual = carro.KmAtual,
-                ProximosCuidados = [] // ainda não há cuidados no banco
+                ProximosCuidados = []
             }).ToList()
         };
 
